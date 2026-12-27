@@ -2,9 +2,14 @@ from fastapi import FastAPI, Depends
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+
 from app.database.connection import get_db
+from app.routers import admin
 
 app = FastAPI()
+
+# Register Admin router
+app.include_router(admin.router)
 
 
 class Student(BaseModel):
