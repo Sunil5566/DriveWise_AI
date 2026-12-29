@@ -5,11 +5,14 @@ from sqlalchemy import text
 
 from app.database.connection import get_db
 from app.routers import admin
+from app.routers import auth
 
 app = FastAPI()
 
-# Register Admin router
+
+# Register routers
 app.include_router(admin.router)
+app.include_router(auth.router)
 
 
 class Student(BaseModel):
